@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.4.0 (2026-12-25)
+
+- New: browser extension rewritten to talk to the app's local HTTP bridge (127.0.0.1:7801); supports automatic download interception, context menu, manual add and connection status, falling back to the browser download when the app is not running
+- New: "Add to queue" option for new tasks — task is added paused and waits for manual resume
+- Fixed: magnet links could never be submitted after metadata fetching failed, leaving "Download now" stuck in the parsing phase
+- Fixed: selected task and context menu used list indices, so refreshes/reordering could act on the wrong task
+- Fixed: tasks stuck in "Downloading" forever after an aria2c crash/restart; stale GIDs are now cleared and in-progress tasks are paused
+- Fixed: auto-shutdown double delay, stuck countdown state and ineffective cancel; macOS/Linux now use osascript/systemctl
+- Fixed: BT file selection was not persisted, so resumed tasks downloaded the whole torrent
+- Fixed: deleting task files could treat magnet links as a literal `download` filename and delete an unrelated file
+- Fixed: `Scheduler::new` wrote user config, corrupt config was overwritten by defaults, and changing the save folder after a BT preview did not take effect
+- Fixed: mirror discovery replaced hostnames with IPs (breaking HTTPS certificates / HTTP Host headers); manual mirror URLs were previously unused and now match by filename
+- Fixed: failed pause still showed "paused"; detail panel now shows only valid actions for the task status
+- Fixed: empty numeric settings were silently ignored; save failures now show an alert; added hints for settings that require a restart
+- Fixed: update check compared versions as strings (e.g. 0.3.10 was never detected), platform-specific download URLs, and request timeout
+- Improved: core i18n language switching, status bar "checking engine…" initial state
+- Improved: tightened CSP, disabled release devtools, removed unused Tauri commands, reduced idle sync frequency
+- Maintenance: upgraded dependencies (rusqlite 0.44, tauri 2.13.1, react 19.3.1, vite 8.4.6, @vitejs/plugin-react 6.4.0, etc.)
+
 ## v0.3.2 (2026-10-12)
 
 - Fixed: creating a task always failed with "Unauthorized" — the aria2c RPC token was placed last in the parameter array and failed authentication

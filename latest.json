@@ -1,7 +1,7 @@
 {
-  "version": "0.3.2",
-  "notes": "Fix task creation failing with Unauthorized; working clipboard paste; no more terminal popups; smooth trackpad scrolling",
-  "pub_date": "2026-10-12",
+  "version": "0.4.0",
+  "notes": "Browser extension rewrite with local HTTP bridge, queue option, auto-shutdown and BT file-selection fixes, safer file deletion, CSP hardening and dependency refresh",
+  "pub_date": "2026-12-25",
   "platforms": {
     "windows-x86_64": {
       "url": "https://github.com/ybbwk/yaner/releases/latest",
