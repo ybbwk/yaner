@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.5.0 (2027-01-01)
+
+> **Upgrade note**: the download engine has moved from the aria2c sidecar to a self-developed HTTP/HTTPS engine, suppaftp FTP and embedded librqbit. The project is still in beta, so **unfinished aria2 downloads and `.aria2` control files are not migrated**: task records are kept, but downloads restart from scratch; old `.aria2` and old `.part` files can be removed manually. See the [upgrade notes](https://github.com/ybbwk/yaner/blob/main/docs/UPGRADE.md).
+
+- Refactor: removed the aria2c sidecar, JSON-RPC client, RPC port/token and subprocess cleanup
+- New: self-developed HTTP/HTTPS segmented engine with Range resume, mirror fallback, filename conflict handling, global rate limit and concurrency queue
+- New: FTP support via suppaftp with SIZE/REST resume and pause/resume
+- New: FTPS (explicit AUTH TLS) with system root verification and optional extra CA
+- New: SFTP via russh + russh-sftp with password auth, known_hosts host-key verification and resume
+- Refactor: BT / magnet / torrent support moved to embedded librqbit with preview, file selection, pause/resume and persisted file lists
+- Improved: an explicit task queue controlled by the app. Tasks above the global concurrency limit stay Queued (Waiting) instead of Paused; completions free a slot, while errors or no progress beyond `no_speed_timeout_secs` (default 60s) stop the engine, return the task to the tail and retry after a cooldown, with FIFO promotion. "Download Now" is now a split button whose clock segment is "Download Later", which only adds the task as paused and requires the user to start it manually
+- Improved: the new-download dialog validates links as you type. With no link, a malformed or unsupported URL, or no recognizable downloadable file name, both segments of the "Download Now / Download Later" button are disabled instead of showing an alert after click
+- Improved: the BT download dialog also uses the "Download Now / Download Later" split button. Download Later keeps any parsed preview token and file selection, or creates a paused task directly when metadata has not been parsed, resolving on manual start. Both segments are disabled without a valid magnet link or selected files
+- Improved: renamed "Max Connections Per Download" to "Default Connections Per Download" and made its default semantics explicit. The new-download Threads selector initializes from it and can override it per task; changes apply immediately to new tasks. Added 2 and 3 to the thread options
+- Improved: increased the default window size from 1080×680 to 1280×800
+- New: HTTP/HTTPS tasks can change their thread count (1-64) from the details panel after creation. Running tasks are re-segmented from downloaded ranges and resume immediately; paused, queued and errored tasks use the new value on next execution
+- New: drag a `.torrent` file onto the main window to automatically open the BT download dialog and parse its file list
+- Fixed: concurrent same-name downloads shared one `.part` file; empty files failing on HTTP 416; unvalidated HTTP range responses
+- Fixed: resume metadata lost on retry/restart; pause/completion race; empty folders left after deleting multi-file tasks
+- Fixed: custom macOS menu removed the default Edit menu, breaking Cmd+V
+- Improved: settings now only expose a single BT/DHT listen port; the status bar reports the BT engine state explicitly
+
 ## v0.4.0 (2026-12-25)
 
 - New: browser extension rewritten to talk to the app's local HTTP bridge (127.0.0.1:7801); supports automatic download interception, context menu, manual add and connection status, falling back to the browser download when the app is not running

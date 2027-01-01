@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="page-title">掩耳 Yaner — 下载管理器</title>
-    <meta name="description" content="掩耳（Yaner）是一款基于 aria2 的跨平台下载管理器。多线程分片最高 64 线程、BT 磁力链接、浏览器集成，Windows / macOS / Linux 开箱即用。">
-    <meta name="keywords" content="下载管理器,下载工具,aria2,多线程下载,BT下载,磁力链接,迅雷替代,跨平台,Yaner,掩耳">
+    <meta name="description" content="掩耳（Yaner）是一款基于自研 HTTP 多线程下载内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的跨平台下载管理器。多线程分片最高 64 线程、BT 磁力链接、浏览器集成，Windows / macOS / Linux 开箱即用。">
+    <meta name="keywords" content="下载管理器,下载工具,librqbit,自研下载引擎,多线程下载,FTP下载,SFTP下载,BT下载,磁力链接,迅雷替代,跨平台,Yaner,掩耳">
     <meta name="author" content="ybbwk">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#0d1117">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Yaner 掩耳">
     <meta property="og:title" content="掩耳 Yaner — 下载管理器">
-    <meta property="og:description" content="基于 aria2 的跨平台下载管理器。多线程、BT/磁力链接、浏览器扩展，开箱即用。">
+    <meta property="og:description" content="基于自研 HTTP 内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的跨平台下载管理器。多线程、BT/磁力链接、浏览器扩展，开箱即用。">
     <meta property="og:url" content="https://ybbwk.github.io/yaner/">
     <meta property="og:image" content="https://ybbwk.github.io/yaner/icon.png">
     <meta property="og:locale" content="zh_CN">
@@ -28,7 +28,7 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="掩耳 Yaner — 下载管理器">
-    <meta name="twitter:description" content="基于 aria2 的跨平台下载管理器，多线程、BT/磁力链接，开箱即用。">
+    <meta name="twitter:description" content="基于自研 HTTP 内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的跨平台下载管理器，多线程、BT/磁力链接，开箱即用。">
     <meta name="twitter:image" content="https://ybbwk.github.io/yaner/icon.png">
 
     <!-- 结构化数据：SoftwareApplication -->
@@ -42,8 +42,8 @@
         "operatingSystem": "Windows, macOS, Linux",
         "url": "https://ybbwk.github.io/yaner/",
         "image": "https://ybbwk.github.io/yaner/icon.png",
-        "softwareVersion": "0.4.0",
-        "description": "基于 aria2 的跨平台下载管理器，多线程下载、BT/磁力链接、浏览器集成，开箱即用。",
+        "softwareVersion": "0.5.0",
+        "description": "基于自研 HTTP 内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的跨平台下载管理器，多线程下载、BT/磁力链接、浏览器集成，开箱即用。",
         "offers": {
             "@type": "Offer",
             "price": "0",
@@ -367,7 +367,7 @@
         <h1>
             <span data-i18n="hero.title">掩耳 <span class="accent">Yaner</span></span>
         </h1>
-        <p class="hero-sub" data-i18n="hero.desc">基于 aria2 的下载管理器。多线程分片、BT/磁力链接，开箱即用。</p>
+        <p class="hero-sub" data-i18n="hero.desc">基于自研 HTTP 内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的下载管理器。多线程分片、BT/磁力链接，开箱即用。</p>
         <div class="hero-actions">
             <a href="#download" class="btn btn-primary" data-i18n="hero.dl">下载</a>
             <a href="https://github.com/ybbwk/yaner" class="btn btn-outline" data-i18n="hero.github">GitHub</a>
@@ -389,11 +389,11 @@
     </section>
 
     <div class="tech-list">
-        <div class="tech-item" data-i18n="tech.rust"><strong>Rust</strong> 核心引擎</div>
-        <div class="tech-item" data-i18n="tech.aria2"><strong>aria2</strong> 下载后端</div>
-        <div class="tech-item" data-i18n="tech.tauri"><strong>Tauri</strong> 桌面 UI</div>
-        <div class="tech-item" data-i18n="tech.react"><strong>React</strong> 前端框架</div>
-        <div class="tech-item" data-i18n="tech.mit"><strong>GPLv3</strong> 开源协议</div>
+        <div class="tech-item" data-i18n="tech.rust"><strong>Rust</strong> 自研 HTTP 引擎</div>
+        <div class="tech-item" data-i18n="tech.secure"><strong>suppaftp / russh</strong> FTP / FTPS / SFTP</div>
+        <div class="tech-item" data-i18n="tech.engine"><strong>librqbit</strong> BT 引擎</div>
+        <div class="tech-item" data-i18n="tech.tauri"><strong>Tauri + React</strong> 桌面 UI</div>
+        <div class="tech-item" data-i18n="tech.license"><strong>GPLv3</strong> 开源协议</div>
     </div>
 
     <section id="features">
@@ -402,11 +402,19 @@
         <div class="features-grid">
             <div class="feature-card">
                 <h3 data-i18n="f.speed">多线程下载</h3>
-                <p data-i18n="f.speed.desc">文件分片，多线程并行，最高支持 64 线程。跑满带宽。</p>
+                <p data-i18n="f.speed.desc">文件分片，多线程并行，最高支持 64 线程；下载任务运行中也可实时调整线程数。</p>
+            </div>
+            <div class="feature-card">
+                <h3 data-i18n="f.protocols">多协议下载</h3>
+                <p data-i18n="f.protocols.desc">HTTP/HTTPS、FTP/FTPS、SFTP 全部内置，无需 aria2c 等外部程序；支持断点续传与镜像回退。</p>
             </div>
             <div class="feature-card">
                 <h3 data-i18n="f.bt">BT / 磁力链接</h3>
-                <p data-i18n="f.bt.desc">磁力链接和 torrent 文件下载，开箱即用，无需额外配置。</p>
+                <p data-i18n="f.bt.desc">内嵌 librqbit，无需外部程序；支持磁力链接、torrent 文件选择与拖入 .torrent 自动打开。</p>
+            </div>
+            <div class="feature-card">
+                <h3 data-i18n="f.queue">自动任务队列</h3>
+                <p data-i18n="f.queue.desc">并发上限内自动启动，超出自动排队；异常或无进度超时后重新排队，也可选择「稍后下载」。</p>
             </div>
             <div class="feature-card">
                 <h3 data-i18n="f.cross">跨平台</h3>
@@ -447,13 +455,13 @@
                 <a href="#" class="btn btn-outline disabled" data-i18n="dl.linux">敬请期待</a>
             </div>
         </div>
-        <p style="color: var(--text-dim); font-size: 13px; margin-top: 24px;" data-i18n="dl.note">安装包已包含下载引擎，开箱即用。</p>
+        <p style="color: var(--text-dim); font-size: 13px; margin-top: 24px;" data-i18n="dl.note">安装包已内置 HTTP/FTP/SFTP 与 BT 引擎，无需另外安装 aria2c。</p>
     </section>
 
     <footer>
         <p>© 2026 Yaner</p>
         <p style="margin-top: 4px;" data-i18n="footer.license">基于 GPLv3 协议开源 · <a href="https://github.com/ybbwk/yaner">GitHub</a></p>
-        <p style="margin-top: 4px; font-size: 12px;" data-i18n="footer.thirdparty">内置 aria2 下载引擎（GPLv2）· <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">第三方许可声明</a></p>
+        <p style="margin-top: 4px; font-size: 12px;" data-i18n="footer.thirdparty">内置 librqbit BT 引擎（Apache-2.0）、suppaftp FTP/FTPS 与 russh SFTP 支持 · <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">第三方许可声明</a></p>
         <p style="margin-top: 4px; font-size: 12px;" data-i18n="footer.terms">· <a href="terms.html">网站使用条款</a></p>
     </footer>
 
@@ -465,7 +473,7 @@
                 'nav.changelog': '更新日志',
                 'nav.github': 'GitHub',
                 'hero.title': '掩耳 <span class="accent">Yaner</span>',
-                'hero.desc': '基于 aria2 的下载管理器。多线程分片、BT/磁力链接，开箱即用。',
+                'hero.desc': '基于自研 HTTP 内核、FTP/FTPS/SFTP 支持与 librqbit BT 引擎的下载管理器。多线程分片、BT/磁力链接，开箱即用。',
                 'hero.dl': '下载',
                 'hero.github': 'GitHub',
                 'stat.desc': '多线程',
@@ -474,17 +482,21 @@
                 'stat.cross-label': 'Windows / macOS / Linux',
                 'stat.bt': 'BT / 磁力',
                 'stat.bt-label': '开箱即用',
-                'tech.rust': '<strong>Rust</strong> 核心引擎',
-                'tech.aria2': '<strong>aria2</strong> 下载后端',
-                'tech.tauri': '<strong>Tauri</strong> 桌面 UI',
-                'tech.react': '<strong>React</strong> 前端框架',
-                'tech.mit': '<strong>GPLv3</strong> 开源协议',
+                'tech.rust': '<strong>Rust</strong> 自研 HTTP 引擎',
+                'tech.secure': '<strong>suppaftp / russh</strong> FTP / FTPS / SFTP',
+                'tech.engine': '<strong>librqbit</strong> BT 引擎',
+                'tech.tauri': '<strong>Tauri + React</strong> 桌面 UI',
+                'tech.license': '<strong>GPLv3</strong> 开源协议',
                 'features.title': '功能',
                 'features.desc': '该有的都有，不该有的一个没有。',
                 'f.speed': '多线程下载',
-                'f.speed.desc': '文件分片，多线程并行，最高支持 64 线程。跑满带宽。',
+                'f.speed.desc': '文件分片，多线程并行，最高支持 64 线程；下载任务运行中也可实时调整线程数。',
+                'f.protocols': '多协议下载',
+                'f.protocols.desc': 'HTTP/HTTPS、FTP/FTPS、SFTP 全部内置，无需 aria2c 等外部程序；支持断点续传与镜像回退。',
                 'f.bt': 'BT / 磁力链接',
-                'f.bt.desc': '磁力链接和 torrent 文件下载，开箱即用，无需额外配置。',
+                'f.bt.desc': '内嵌 librqbit，无需外部程序；支持磁力链接、torrent 文件选择与拖入 .torrent 自动打开。',
+                'f.queue': '自动任务队列',
+                'f.queue.desc': '并发上限内自动启动，超出自动排队；异常或无进度超时后重新排队，也可选择「稍后下载」。',
                 'f.cross': '跨平台',
                 'f.cross.desc': 'Windows、macOS、Linux，同一套界面，同一套体验。',
                 'f.i18n': '中英文切换',
@@ -501,9 +513,9 @@
                 'dl.mac.note': 'macOS 12+ (Apple Silicon)',
                 'dl.linux': '敬请期待',
                 'dl.linux.note': 'Debian/Ubuntu (x64)',
-                'dl.note': '安装包已包含下载引擎，开箱即用。',
+                'dl.note': '安装包已内置 HTTP/FTP/SFTP 与 BT 引擎，无需另外安装 aria2c。',
                 'footer.license': '基于 GPLv3 协议开源 · <a href="https://github.com/ybbwk/yaner">GitHub</a>',
-                'footer.thirdparty': '内置 aria2 下载引擎（GPLv2）· <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">第三方许可声明</a>',
+                'footer.thirdparty': '内置 librqbit BT 引擎（Apache-2.0）、suppaftp FTP/FTPS 与 russh SFTP 支持 · <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">第三方许可声明</a>',
                 'footer.terms': '· <a href="terms.html">网站使用条款</a>',
             },
             en: {
@@ -512,7 +524,7 @@
                 'nav.changelog': 'Changelog',
                 'nav.github': 'GitHub',
                 'hero.title': 'Yaner',
-                'hero.desc': 'A download manager built on aria2. Multi-threaded, BT/magnet, just works.',
+                'hero.desc': 'A download manager with a self-developed HTTP engine, FTP/FTPS/SFTP support and an embedded librqbit BT engine. Multi-threaded downloads and magnet links, just works.',
                 'hero.dl': 'Download',
                 'hero.github': 'GitHub',
                 'stat.desc': 'Multi-thread',
@@ -521,17 +533,21 @@
                 'stat.cross-label': 'Windows / macOS / Linux',
                 'stat.bt': 'BT / Magnet',
                 'stat.bt-label': 'Works out of the box',
-                'tech.rust': '<strong>Rust</strong> core engine',
-                'tech.aria2': '<strong>aria2</strong> download backend',
-                'tech.tauri': '<strong>Tauri</strong> desktop UI',
-                'tech.react': '<strong>React</strong> frontend',
-                'tech.mit': '<strong>MIT</strong> license',
+                'tech.rust': '<strong>Rust</strong> self-developed HTTP engine',
+                'tech.secure': '<strong>suppaftp / russh</strong> FTP / FTPS / SFTP',
+                'tech.engine': '<strong>librqbit</strong> BT engine',
+                'tech.tauri': '<strong>Tauri + React</strong> desktop UI',
+                'tech.license': '<strong>GPLv3</strong> license',
                 'features.title': 'Features',
                 'features.desc': 'Everything you need, nothing you don\'t.',
                 'f.speed': 'Multi-threaded',
-                'f.speed.desc': 'File splitting with parallel threads, up to 64 connections.',
+                'f.speed.desc': 'File splitting with parallel connections up to 64; thread count can be changed live while downloading.',
+                'f.protocols': 'Multi-protocol',
+                'f.protocols.desc': 'HTTP/HTTPS, FTP/FTPS and SFTP are all built in — no aria2c or other external tools. Supports resume and mirror fallback.',
                 'f.bt': 'BT / Magnet Links',
-                'f.bt.desc': 'Magnet links and torrent files, no extra config needed.',
+                'f.bt.desc': 'Embedded librqbit, no external tools; magnet links, torrent file selection and drag-and-drop .torrent import.',
+                'f.queue': 'Smart Queue',
+                'f.queue.desc': 'Starts tasks up to the concurrency limit and queues the rest. Failed or stalled tasks rejoin the queue automatically; Download Later is also supported.',
                 'f.cross': 'Cross-platform',
                 'f.cross.desc': 'Windows, macOS, Linux — same UI, same experience.',
                 'f.i18n': 'Chinese & English',
@@ -548,9 +564,9 @@
                 'dl.mac.note': 'macOS 12+ (Apple Silicon)',
                 'dl.linux': 'Coming Soon',
                 'dl.linux.note': 'Debian/Ubuntu (x64)',
-                'dl.note': 'Installer includes the download engine.',
+                'dl.note': 'The installer bundles the HTTP/FTP/SFTP and BT engines — no separate aria2c install needed.',
                 'footer.license': 'Open source under GPLv3 · <a href="https://github.com/ybbwk/yaner">GitHub</a>',
-                'footer.thirdparty': 'Built-in aria2 engine (GPLv2) · <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">Third-party notices</a>',
+                'footer.thirdparty': 'Built-in librqbit BT engine (Apache-2.0), suppaftp FTP/FTPS and russh SFTP support · <a href="https://github.com/ybbwk/yaner/blob/main/THIRD-PARTY-NOTICES">Third-party notices</a>',
                 'footer.terms': '· <a href="terms.html">Terms of Use</a>',
             }
         };

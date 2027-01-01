@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "notes": "Browser extension rewrite with local HTTP bridge, queue option, auto-shutdown and BT file-selection fixes, safer file deletion, CSP hardening and dependency refresh",
-  "pub_date": "2026-12-25",
+  "version": "0.5.0",
+  "notes": "Built-in HTTP/FTP/FTPS/SFTP and librqbit BT engines replacing aria2c; explicit FIFO task queue, live thread adjustment, no-speed requeue, Download Later, torrent drag-and-drop, and a larger default window",
+  "pub_date": "2027-01-01",
   "platforms": {
     "windows-x86_64": {
       "url": "https://github.com/ybbwk/yaner/releases/latest",
