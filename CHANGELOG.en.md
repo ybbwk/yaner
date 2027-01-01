@@ -3,7 +3,8 @@
 ## v0.5.1 (2027-01-01)
 
 - Icon: new deep-blue gradient brand icon that keeps the "cover-ear" arc and download arrow, applied across the app, system tray, sidebar and browser extension
-- Improved: the Windows installer names shortcuts after the current user's Windows display language — "掩耳" on Chinese systems and "Yaner" otherwise — migrating existing shortcuts on update and removing both names on uninstall
+- Improved: the Windows installer names shortcuts after the Windows display language — "掩耳" on Chinese systems and "Yaner" otherwise — migrating existing shortcuts on update and removing both names on uninstall; the NSIS installer UI automatically uses Simplified Chinese on Chinese systems
+- Improved: Windows MSI installers now support Chinese — each build produces both English and `zh-CN` variants; the Chinese MSI uses Chinese installer UI and installs a "掩耳" Start Menu/desktop shortcut and Apps & Features display name
 - Improved: the macOS app bundle localizes its display name from the system language — "掩耳" in the Dock, Finder and the top app menu on Chinese systems, falling back to "Yaner" otherwise
 
 ## v0.5.0 (2027-01-01)
