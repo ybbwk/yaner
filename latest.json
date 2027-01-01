@@ -1,6 +1,6 @@
 {
-  "version": "0.5.0",
-  "notes": "Built-in HTTP/FTP/FTPS/SFTP and librqbit BT engines replacing aria2c; explicit FIFO task queue, live thread adjustment, no-speed requeue, Download Later, torrent drag-and-drop, and a larger default window",
+  "version": "0.5.1",
+  "notes": "A pure, small, fast, green and secure download tool with built-in HTTP/FTP/FTPS/SFTP and librqbit BT engines; new brand icon, localized Windows shortcuts and macOS app name, explicit FIFO task queue, live thread adjustment, no-speed requeue, Download Later, torrent drag-and-drop, and a larger default window",
   "pub_date": "2027-01-01",
   "platforms": {
     "windows-x86_64": {

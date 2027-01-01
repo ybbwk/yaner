@@ -1,10 +1,16 @@
 # Changelog
 
+## v0.5.1 (2027-01-01)
+
+- Icon: new deep-blue gradient brand icon that keeps the "cover-ear" arc and download arrow, applied across the app, system tray, sidebar and browser extension
+- Improved: the Windows installer names shortcuts after the current user's Windows display language — "掩耳" on Chinese systems and "Yaner" otherwise — migrating existing shortcuts on update and removing both names on uninstall
+- Improved: the macOS app bundle localizes its display name from the system language — "掩耳" in the Dock, Finder and the top app menu on Chinese systems, falling back to "Yaner" otherwise
+
 ## v0.5.0 (2027-01-01)
 
-> **Upgrade note**: the download engine has moved from the aria2c sidecar to a self-developed HTTP/HTTPS engine, suppaftp FTP and embedded librqbit. The project is still in beta, so **unfinished aria2 downloads and `.aria2` control files are not migrated**: task records are kept, but downloads restart from scratch; old `.aria2` and old `.part` files can be removed manually. See the [upgrade notes](https://github.com/ybbwk/yaner/blob/main/docs/UPGRADE.md).
+> **Upgrade note**: the download engine has been upgraded to a self-developed HTTP/HTTPS engine, suppaftp FTP and embedded librqbit. The project is still in beta, so **unfinished downloads and control files from older versions are not migrated**: task records are kept, but downloads restart from scratch; old control files and old `.part` files can be removed manually. See the [upgrade notes](https://github.com/ybbwk/yaner/blob/main/docs/UPGRADE.md).
 
-- Refactor: removed the aria2c sidecar, JSON-RPC client, RPC port/token and subprocess cleanup
+- Refactor: new self-developed download engine architecture; removed the legacy external engine dependency, RPC port/token and subprocess cleanup
 - New: self-developed HTTP/HTTPS segmented engine with Range resume, mirror fallback, filename conflict handling, global rate limit and concurrency queue
 - New: FTP support via suppaftp with SIZE/REST resume and pause/resume
 - New: FTPS (explicit AUTH TLS) with system root verification and optional extra CA
@@ -28,7 +34,7 @@
 - New: "Add to queue" option for new tasks — task is added paused and waits for manual resume
 - Fixed: magnet links could never be submitted after metadata fetching failed, leaving "Download now" stuck in the parsing phase
 - Fixed: selected task and context menu used list indices, so refreshes/reordering could act on the wrong task
-- Fixed: tasks stuck in "Downloading" forever after an aria2c crash/restart; stale GIDs are now cleared and in-progress tasks are paused
+- Fixed: tasks stuck in "Downloading" forever after the legacy engine crashed or restarted; stale task IDs are now cleared and in-progress tasks are paused
 - Fixed: auto-shutdown double delay, stuck countdown state and ineffective cancel; macOS/Linux now use osascript/systemctl
 - Fixed: BT file selection was not persisted, so resumed tasks downloaded the whole torrent
 - Fixed: deleting task files could treat magnet links as a literal `download` filename and delete an unrelated file
@@ -43,8 +49,8 @@
 
 ## v0.3.2 (2026-10-12)
 
-- Fixed: creating a task always failed with "Unauthorized" — the aria2c RPC token was placed last in the parameter array and failed authentication
-- Fixed: an aria2c left behind after a crash could never be reclaimed, so the occupied port prevented all later downloads
+- Fixed: creating a task always failed with "Unauthorized" because the authentication parameter was passed in the wrong order
+- Fixed: a legacy engine process left behind after a crash could never be reclaimed, so the occupied port prevented all later downloads
 - Fixed: "Software License" and "Open Source License" in the About dialog reported a missing file
 - Fixed: license files were named inconsistently between the MSI and NSIS installers
 - Fixed: a blank terminal window flashed when playing the completion sound
@@ -56,19 +62,19 @@
 - Improved: text fields use a custom context menu that no longer exposes browser developer tools
 - Improved: added an "Open Website" entry to the About dialog
 - Improved: update check results are shown on the About page directly, without an extra dialog
-- Maintenance: corrected the option types sent to aria2 (`auto-file-renaming`, `bt-stop-timeout`); automatic renaming of same-named files may not have taken effect before
+- Maintenance: corrected the option types sent to the legacy engine (`auto-file-renaming`, `bt-stop-timeout`); automatic renaming of same-named files may not have taken effect before
 
 ## v0.3.1 (2026-10-12)
 
 - Fixed: UPnP port mapping could block task creation for up to 200 seconds on networks without a UPnP router
-- Fixed: UPnP cleanup during exit could exhaust the budget, leaving aria2c running
-- Fixed: aria2c graceful-exit budget was counted per port, reaching up to 9 seconds
+- Fixed: UPnP cleanup during exit could exhaust the budget, leaving the legacy engine process running
+- Fixed: legacy engine graceful-exit budget was counted per port, reaching up to 9 seconds
 - Fixed: closing the BT dialog while confirming would delete the task just created
 - Improved: UPnP port mapping is now asynchronous and no longer delays task creation
 - Improved: download engine is prewarmed at startup, so creating a task no longer waits for it
 - Improved: only the confirm button is disabled during submission, with a loading indicator; the dialog stays closable
 - Improved: shutdown cleanup is idempotent and unified across tray, menu bar and the exit command
-- Improved: aria2c readiness probe now checks before waiting, removing one poll interval from cold start
+- Improved: legacy engine readiness probe now checks before waiting, removing one poll interval from cold start
 - Maintenance: no longer delete mappings this run never created, avoiding removal of other apps' rules on the same ports
 
 ## v0.3.0 (2026-10-06)
@@ -77,7 +83,7 @@
 - Added: download engine RPC port and BT/DHT listen port are configurable, with automatic fallback when occupied
 - Added: the "new version available" notice itself is clickable and opens the download page in the system browser
 - Fixed: app completely unusable when the engine port was already in use
-- Fixed: unreliable aria2c engine startup and shutdown
+- Fixed: unreliable legacy engine startup and shutdown
 - Fixed: download confirm button double-submit creating duplicate tasks
 - Fixed: magnet link / torrent preview unable to parse the file list
 - Fixed: saving settings silently disabled "shut down after download" and reset unexposed config such as database path
